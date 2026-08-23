@@ -84,23 +84,3 @@ void buildVirtual(vector<int> special) {
         stk.pb(i);
     }
 }
-
-// DEMO / self-check (delete in contest). Tree: 1-2 1-3 2-4 2-5 3-6 3-7 4-8 4-9 5-10,
-// special {8,9,10,7} -> vtree {1,2,4,8,9,10,7}, edges 1-2(1) 2-4(1) 4-8(1) 4-9(1) 2-10(2) 1-7(2).
-/*
-int main() {
-    int E[][2] = {{1,2},{1,3},{2,4},{2,5},{3,6},{3,7},{4,8},{4,9},{5,10}};
-    for (auto& e : E) adj[e[0]].pb(e[1]), adj[e[1]].pb(e[0]);
-    build(1);
-    buildVirtual({8, 9, 10, 7});
-    assert(sz(vnodes) == 7 && vnodes[0] == 1);
-    map<pair<int,int>, ll> got, want = {{{1,2},1},{{2,4},1},{{4,8},1},{{4,9},1},{{2,10},2},{{1,7},2}};
-    for (int u = 0; u < sz(vnodes); u++)
-        for (auto [v, w] : vadj[u]) got[{vnodes[u], vnodes[v]}] = w;
-    assert(got == want);
-    assert(vnodes[vid(10)] == 10 && vnodes[vid(1)] == 1);
-    buildVirtual({6});
-    assert(sz(vnodes) == 1 && vnodes[0] == 6);       // k = 1 edge case
-    cout << "VIRTUAL TREE DEMO OK\n";
-}
-*/
