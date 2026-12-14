@@ -5,7 +5,7 @@ theory, usage, complexity, pitfalls, and **CHANGE HERE** markers for the
 per-problem parts (merge functions, alphabet, block sizes, ...).
 
 **Template assumptions:** snippets rely on the usual macros being defined in the
-main template — `ll`, `pb` (push_back), `sz(x)`, `all(x)`, `N` (array bound),
+main template — `ll`, `ull` (unsigned long long), `pb` (push_back), `sz(x)`, `all(x)`, `N` (array bound),
 `mod`, `INF` — and won't compile standalone. Some files are full classes, some
 are snippets meant to be pasted inside `solve()`.
 

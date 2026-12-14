@@ -7,3 +7,7 @@
 *.exe
 *.o
 *.out
+
+# generator outputs kept out of the repo (only CP-Reference.pdf is tracked)
+*.docx
+Virtual-Tree-Addendum.*

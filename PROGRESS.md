@@ -1,15 +1,23 @@
 # PROGRESS — CP-References (ECPC team notebook)
 
-## 🆕 What changed in this update (2026-12-15, 4th)
+## 🆕 What changed in this update (2026-12-15, 6th)
 
-- Fixed `Range Queries/mo-with-rollback.cpp`. It had **two** bugs, and the old version could not be used at all:
-  1. The header said to paste it into `solve()`, which is a compile error. The header now says to declare `n`, `q`, `SQ`, `answer` as globals and gives the per-test steps.
-  2. It was a `class` with no `public:`, so the constructor and `MO()` were private and nothing outside the class could create or call it. It's a `struct` now.
-- Checked: the old version fails exactly that way ("is private within this context"). The new version compiles and runs when used exactly as its header says. It's still a skeleton, so the output means nothing until the `//` holes are filled.
-- ⚠️ `CP-Reference.pdf` still shows the **old** header for this template. The PDF generator isn't in this repo, so it can't be rebuilt from here.
-- Still open: `ull` not listed among README's macros.
+- Repo cleanup, as Seif chose:
+  - **Removed** `Virtual-Tree-Addendum.pdf` and `.docx`. Their pages are already in `CP-Reference.pdf` (p. 37).
+  - **Removed** `CP-Reference.docx`. The PDF is what gets printed.
+  - **Kept all 53 templates**, including the 3 that overlap others: sieve/linear-sieve, seg-tree/seg-tree-iterative, bridges-using-tarjan/bridge-tree.
+- `.gitignore` now ignores `*.docx` and `Virtual-Tree-Addendum.*`, so the generator's outputs won't get re-added by accident.
+- The deleted files are still in git history. The `.git` folder stays ~8 MB because of 30 old PDF/DOCX versions; shrinking it would mean rewriting history.
+- Committed and pushed in one batch together with the `ull` README change (5th update).
 
-**Recommended next step:** regenerate `CP-Reference.pdf` + `.docx` with the generator kept outside this repo, so the printed page matches.
+**Recommended next step:** regenerate `CP-Reference.pdf` with the generator kept outside this repo, so the mo-with-rollback page matches.
+
+### Earlier (2026-12-15, 5th)
+- Added `ull` to the README's list of template macros (`miller-rabin.cpp` needs it). That closed the last "Known issue".
+
+### Earlier (2026-12-15, 4th) — committed + pushed as `ea8c7cf`
+- Fixed `mo-with-rollback.cpp`. Its header said to paste it into `solve()`, which is a compile error, and it was a `class` with everything private. It now says to use globals and is a `struct`. Compiled and ran as its header says.
+- ⚠️ `CP-Reference.pdf` still shows the old header for this template.
 
 ### Earlier (2026-12-15, 3rd)
 - Added the 7 unindexed templates to the README index; index and files checked equal, 53 = 53.
@@ -42,7 +50,7 @@ Verified = compiles. **No template has a runnable test** — nothing below is ru
 
 ### Known issues
 - [x] `Range Queries/mo-with-rollback.cpp` — fixed 2026-12-15. The header now says to use globals, and `class` became `struct`, so it can actually be created and called. Compiled and ran as the header says.
-- [ ] `Number Theory/miller-rabin.cpp` uses `ull`, which README's "template assumptions" list doesn't mention (`ll pb sz all N mod INF` only).
+- [x] `Number Theory/miller-rabin.cpp` uses `ull`. Added to README's "template assumptions" list 2026-12-15.
 
 ## 2. README index
 
@@ -70,5 +78,5 @@ Verified = compiles. **No template has a runnable test** — nothing below is ru
 ## 5. Printable notebook
 
 - [~] `CP-Reference.pdf` — 69 pages, TOC matches the 53 templates on disk. **Out of date for one page:** the mo-with-rollback header was fixed on 2026-12-15 after the last rebuild (`59eefa0`).
-- [x] `Virtual-Tree-Addendum.pdf` — 3 pages, matches current `virtual-tree.cpp`.
-- [ ] The PDF/DOCX generator is **not in the repo** — the notebook can't be rebuilt from this repo alone.
+- [x] `Virtual-Tree-Addendum.pdf/.docx` and `CP-Reference.docx` removed 2026-12-15 (duplicates; now gitignored). Only `CP-Reference.pdf` is tracked.
+- [ ] The PDF generator is **not in the repo** — the notebook can't be rebuilt from this repo alone.
