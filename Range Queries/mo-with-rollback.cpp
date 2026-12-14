@@ -18,10 +18,14 @@
  *   that's the whole point (e.g. you can't "un-max" a running maximum, but you CAN
  *   restore its previous snapshot).
  *
- * TO USE: paste into solve(), declare n, q, SQ (~sqrt(n)), the array, and
- *   vector<int> answer(q); then fill every `//` hole below.
+ * TO USE: fill every `//` hole below, and declare as GLOBALS (not inside solve() —
+ *   a class can't read solve()'s local variables, that's a compile error):
+ *     int n, q; const int SQ = 450;   // SQ ~ sqrt(n)
+ *     vector<int> answer;
+ *   Per test: set n and q, read the array, answer.assign(q, 0), then construct
+ *   the object and call MO() — it reads the q queries (l r, 1-indexed) from cin.
  */
-class MO_With_Rollbacks {
+struct MO_With_Rollbacks {             // struct, not class: members must be public
 
 
     struct Query {
