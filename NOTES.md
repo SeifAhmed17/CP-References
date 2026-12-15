@@ -39,6 +39,7 @@ Quick facts that solve or unlock problems. (Code lives in the folders; see READM
 - Count of numbers in [l, r] with a given bit set: O(1) per bit. → `Other/bit-tricks.cpp`
 - Prefix XOR 1^2^...^n is periodic mod 4: **n, 1, n+1, 0** for n % 4 = 0, 1, 2, 3. → `Other/bit-tricks.cpp`
 - N is a sum of K powers of two (repeats allowed) **iff popcount(N) ≤ K ≤ N**.
+- Values all 0/1 with **at least one 1** → **exactly half** of the 2^n subsets have XOR = 1 (odd # of ones): **2^(n−1)**. All zeros → none. Why: fix one 1 — toggling it flips the parity, pairing odd/even subsets. Apply it per bit → **Σ over all subsets of XOR = (OR of all) · 2^(n−1)**.
 
 ## Games (Grundy)
 

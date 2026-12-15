@@ -1,7 +1,28 @@
 # PROGRESS — CP-References (ECPC team notebook)
 
-## 🆕 What changed in this update (2026-12-15, 6th)
+## 🆕 What changed in this update (2026-12-15, 9th)
 
+- Committed the 7th and 8th updates (the subset-XOR line in NOTES.md, and this file). **Not pushed yet**: push waits for Seif's OK.
+
+**Recommended next step:** Seif adds k-th-in-range to the PST; then it gets reviewed, stress-tested, and added as `Range Queries/persistent-seg-tree.cpp`.
+
+### Earlier (2026-12-15, 8th)
+
+- **PST (persistent segment tree) in progress.** Seif is writing it in `D:\CP\main.cpp`, outside this repo, and it isn't in the notebook yet.
+  - Fixed 2 bugs: `build` defaulted to `r = 0`, so it built one leaf and later crashed, and `update`'s right branch recursed on `[lx, mid]` instead of `[mid+1, rx]`, which gave wrong sums.
+  - Checked: stress-tested against brute force (3000 random runs, updates and range-sum queries on any old version). Fails before the fix, passes after.
+  - Decided: **keep pointers (`new`)** — Seif finds them easier. Measured cost: ~470 ms vs ~190 ms for a static-array pool at n = q = 2e5. Fine for normal limits.
+  - Fixed the int overflow. `val`, `Node(x)`, `newLeaf`, `update`'s value and `query`'s return are all `ll` now. Re-tested with values up to 1e9 (3000 random runs), and the big benchmark now matches the array version's checksum.
+  - [x] CSES "Range Queries and Copies" in `D:\CP\main.cpp`: Seif fixed `solve()` himself (one `roots` list, an update replaces `roots[k]`, a copy pushes `roots[k]`). Tested on a copy of his file: 1000 random tests match brute force; the worst case (n = q = 2e5) runs in ~430 ms locally against a 1 s limit. Not submitted to CSES from here.
+  - Not done yet: k-th smallest in a range (the main PST use) and a repo-style header.
+
+### Earlier (2026-12-15, 7th)
+- NOTES.md › Bits: added the subset-XOR trick. With 0/1 values and at least one 1, exactly 2^(n−1) subsets have XOR = 1. Applied per bit, the sum of XOR over all subsets = OR · 2^(n−1).
+- Checked both claims by brute force before adding: every 0/1 array with n ≤ 10, plus 3000 random arrays.
+- ⚠️ The PDF's "Contest Notes" pages (p. 2–3) don't have this line yet.
+- Committed in the 9th update.
+
+### Earlier (2026-12-15, 6th) — committed + pushed as `86d048e`
 - Repo cleanup, as Seif chose:
   - **Removed** `Virtual-Tree-Addendum.pdf` and `.docx`. Their pages are already in `CP-Reference.pdf` (p. 37).
   - **Removed** `CP-Reference.docx`. The PDF is what gets printed.
@@ -9,8 +30,6 @@
 - `.gitignore` now ignores `*.docx` and `Virtual-Tree-Addendum.*`, so the generator's outputs won't get re-added by accident.
 - The deleted files are still in git history. The `.git` folder stays ~8 MB because of 30 old PDF/DOCX versions; shrinking it would mean rewriting history.
 - Committed and pushed in one batch together with the `ull` README change (5th update).
-
-**Recommended next step:** regenerate `CP-Reference.pdf` with the generator kept outside this repo, so the mo-with-rollback page matches.
 
 ### Earlier (2026-12-15, 5th)
 - Added `ull` to the README's list of template macros (`miller-rabin.cpp` needs it). That closed the last "Known issue".
@@ -69,7 +88,7 @@ Verified = compiles. **No template has a runnable test** — nothing below is ru
 - [ ] Min-cost max-flow
 - [ ] Convex hull trick / Li Chao tree
 - [ ] Centroid decomposition
-- [ ] Persistent structures
+- [~] Persistent structures — PST being written by Seif in `D:\CP\main.cpp` (point assign + range sum works and is stress-tested; k-th-in-range not written yet)
 
 ## 4. NOTES.md (contest facts + tricks)
 
@@ -77,6 +96,6 @@ Verified = compiles. **No template has a runnable test** — nothing below is ru
 
 ## 5. Printable notebook
 
-- [~] `CP-Reference.pdf` — 69 pages, TOC matches the 53 templates on disk. **Out of date for one page:** the mo-with-rollback header was fixed on 2026-12-15 after the last rebuild (`59eefa0`).
+- [~] `CP-Reference.pdf` — 69 pages, TOC matches the 53 templates on disk. **Out of date** since the last rebuild (`59eefa0`): the mo-with-rollback header fix, and the new subset-XOR line in Contest Notes › Bits (both 2026-12-15).
 - [x] `Virtual-Tree-Addendum.pdf/.docx` and `CP-Reference.docx` removed 2026-12-15 (duplicates; now gitignored). Only `CP-Reference.pdf` is tracked.
 - [ ] The PDF generator is **not in the repo** — the notebook can't be rebuilt from this repo alone.
