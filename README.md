@@ -13,6 +13,10 @@ are snippets meant to be pasted inside `solve()`.
 arguments) plus a **Tricks** section: "see X → reach for Y" recipes and the
 constraints→complexity map. Skim it before the contest and whenever a problem feels stuck.
 
+**[CP-Reference.pdf](CP-Reference.pdf)** — the printable notebook (NOTES.md + every template).
+After changing any template or NOTES.md, rebuild it with `python tools/build-pdf.py`
+(Windows + Microsoft Word; a new template also needs a title in the script's `TITLES`).
+
 ## Index — what to grab when
 
 ### Range Queries

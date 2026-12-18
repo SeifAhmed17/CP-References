@@ -65,7 +65,7 @@ void build() {
             }
             i = st;
         }
-        while (i--) { int x = path[i]; len[x] = len[par[x]] + 1, entry[x] = entry[par[x]]; }   // tail, backwards
+        while (i--) { int x = path[i]; len[x] = len[par[x]] + 1, entry[x] = entry[par[x]]; }   // tail
         for (int x : path) vis[x] = 2;
     }
 
@@ -87,7 +87,7 @@ int kth(int u, ll k) {
 // min steps u -> v, -1 if v is never reached
 int dist(int u, int v) {
     int e = entry[u], L = len[e];
-    if (len[u] >= len[v] && kth(u, len[u] - len[v]) == v) return len[u] - len[v];       // v ahead on u's path
+    if (len[u] >= len[v] && kth(u, len[u] - len[v]) == v) return len[u] - len[v];     // v ahead of u
     if (entry[v] == v && cyc[v] == cyc[e]) return depth(u) + (pos[v] - pos[e] + L) % L;  // v on u's cycle
     return -1;
 }
