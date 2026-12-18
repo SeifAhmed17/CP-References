@@ -1,10 +1,18 @@
 # PROGRESS — CP-References (ECPC team notebook)
 
-## 🆕 What changed in this update (2026-12-15, 9th)
+## 🆕 What changed in this update (2026-12-16, 10th)
 
-- Committed the 7th and 8th updates (the subset-XOR line in NOTES.md, and this file). **Not pushed yet**: push waits for Seif's OK.
+- **New template: `Graph & Trees/functional-graph.cpp`.** For graphs where every node has one out-edge (`x → a[x]`, permutations).
+  - What it gives: `len`, `entry`, `depth`, `cyc`, `pos`, and `cn` (each cycle's nodes in order), plus `kth(u, k)` for k up to 1e18, `dist(u, v)` and a collision `key(u)`.
+  - Header lists what each array means and the classic uses, with problem references.
+  - Checked: stress-tested against brute force on the exact repo file (20,000 random graphs with n ≤ 12, a fifth of them permutations; ~6.2M checks), and it compiles with `-Wall` without warnings. The test harness lives outside the repo.
+- README index: added the `functional-graph` row. Index and files checked equal, 54 = 54.
+- Committed (with the 9th update's "pushed" line) and pushed to `origin/main` on 2026-12-18.
 
-**Recommended next step:** Seif adds k-th-in-range to the PST; then it gets reviewed, stress-tested, and added as `Range Queries/persistent-seg-tree.cpp`.
+**Recommended next step:** Seif finishes CSES Planets Queries II in `D:\CP\main.cpp` (entry fix + the else branch), then it gets stress-tested on a copy. After that: k-th-in-range in the PST, then `Range Queries/persistent-seg-tree.cpp`.
+
+### Earlier (2026-12-15, 9th) — committed + pushed as `b075817`
+- Committed the 7th and 8th updates (the subset-XOR line in NOTES.md, and this file), and pushed to `origin/main`.
 
 ### Earlier (2026-12-15, 8th)
 
@@ -53,19 +61,19 @@
 
 `[x]` done and verified · `[~]` in progress · `[ ]` not started · `[!]` blocked (on what)
 
-## 1. Templates in repo (53 files)
+## 1. Templates in repo (54 files)
 
-Verified = compiles. **No template has a runnable test** — nothing below is runtime-verified.
+Verified = compiles. Only `functional-graph` is runtime-verified (stress test kept outside the repo); no other template has a runnable test.
 
 - [x] Range Queries (11): fenwick ×2, seg-tree, seg-tree-iterative, lazy-seg-tree, sparse-table, mo, mo-on-tree, mo-with-rollback, sqrt-decomposition, sliding-window-minmax
-- [x] Graph & Trees (14): dijkstra, bellman-ford, floyd-warshall, topological-sort, dsu, dsu-rollback, mst-kruskal, lca, scc, bridges-using-tarjan, articulation-points, bridge-tree, hld, virtual-tree
+- [x] Graph & Trees (15): dijkstra, bellman-ford, floyd-warshall, topological-sort, dsu, dsu-rollback, mst-kruskal, lca, functional-graph, scc, bridges-using-tarjan, articulation-points, bridge-tree, hld, virtual-tree
 - [x] Number Theory (6): sieve, linear-sieve, miller-rabin, ext-gcd-crt, euler-phi, divisors
 - [x] Combinatorics (3): combinatorics, ncr-pascal, euler-pentagonal-partitions
 - [x] Strings (6): hashing, kmp, manacher, multiset-hashing, trie, binary-trie
 - [x] Geometry (2): geometry-basics, closest-pair
 - [x] DP (6): lis, digit-dp, matrix-exponentiation, tree-knapsack, rerooting, sos-dp
 - [x] Other (5): coordinate-compression, ordered-multiset, random, bit-tricks, xor-basis
-- [ ] Runtime check per template (a tiny assert/stress main) — none exist yet
+- [ ] Runtime check per template (a tiny assert/stress main) — none in the repo yet; `functional-graph` was stress-tested outside it
 
 ### Known issues
 - [x] `Range Queries/mo-with-rollback.cpp` — fixed 2026-12-15. The header now says to use globals, and `class` became `struct`, so it can actually be created and called. Compiled and ran as the header says.
@@ -74,7 +82,7 @@ Verified = compiles. **No template has a runnable test** — nothing below is ru
 ## 2. README index
 
 - [x] Index has no dead entries: max-flow-dinic, 2-sat, z-function and convex-hull were deleted in `0dabb7b`. Seif chose to drop them, so they're out of the index and now listed under "Still missing". The old code is still in git if they're ever wanted: `git checkout e7061b1 -- "<path>"`.
-- [x] Every template is in the index: the 7 that were missing (rerooting, sos-dp, dsu-rollback, mst-kruskal, virtual-tree, xor-basis, sliding-window-minmax) were added 2026-12-15. Index and files checked equal, 53 = 53.
+- [x] Every template is in the index: the 7 that were missing (rerooting, sos-dp, dsu-rollback, mst-kruskal, virtual-tree, xor-basis, sliding-window-minmax) were added 2026-12-15, and `functional-graph` on 2026-12-16. Index and files checked equal, 54 = 54.
 
 ## 3. Topics not written yet (README "Still missing")
 
@@ -96,6 +104,6 @@ Verified = compiles. **No template has a runnable test** — nothing below is ru
 
 ## 5. Printable notebook
 
-- [~] `CP-Reference.pdf` — 69 pages, TOC matches the 53 templates on disk. **Out of date** since the last rebuild (`59eefa0`): the mo-with-rollback header fix, and the new subset-XOR line in Contest Notes › Bits (both 2026-12-15).
+- [~] `CP-Reference.pdf` — 69 pages, TOC matches the 53 templates on disk. **Out of date** since the last rebuild (`59eefa0`): the mo-with-rollback header fix, the new subset-XOR line in Contest Notes › Bits (both 2026-12-15), and the new `functional-graph` template (2026-12-16).
 - [x] `Virtual-Tree-Addendum.pdf/.docx` and `CP-Reference.docx` removed 2026-12-15 (duplicates; now gitignored). Only `CP-Reference.pdf` is tracked.
 - [ ] The PDF generator is **not in the repo** — the notebook can't be rebuilt from this repo alone.

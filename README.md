@@ -41,6 +41,7 @@ constraints→complexity map. Skim it before the contest and whenever a problem 
 | `dsu-rollback` | DSU with **undo** (LIFO, no path compression) — Mo with rollback, offline dynamic connectivity |
 | `mst-kruskal` | minimum spanning tree (own mini-DSU); minimax path, max spanning tree, second-best MST in header |
 | `lca` | LCA / k-th ancestor / tree distance (binary lifting) |
+| `functional-graph` | every node has **one out-edge** (`x → a[x]`, permutations): cycle/tail info, k-th successor (k ≤ 1e18), dist u→v, collisions |
 | `scc` | directed graph → SCCs + condensation DAG (comps come sinks-first → DP-ready) |
 | `bridges-using-tarjan` | mark edges whose removal disconnects (handles parallel edges) |
 | `articulation-points` | mark **vertices** whose removal disconnects (`low[v] >= in[u]` + root rule) |
