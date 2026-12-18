@@ -1,6 +1,16 @@
 # PROGRESS — CP-References (ECPC team notebook)
 
-## 🆕 What changed in this update (2026-12-18, 11th)
+## 🆕 What changed in this update (2026-12-18, 12th)
+
+- **`functional-graph.cpp`: `depth` is now an array** (`depth[u]`), filled in `build()` (0 on a cycle, `depth[par] + 1` on a tail). It used to be a function `depth(u)`; `kth`, `dist` and `key` now read the array.
+  - Checked: stress test re-run on the repo file (also asserts `depth[u] == len[u] - len[entry[u]]`): ~6.2M checks pass, compiles clean with `-Wall`.
+- `CP-Reference.pdf` rebuilt with `tools/build-pdf.py`: still 71 pages; only p. 31–32 (Functional Graph) changed, no wrapped lines (viewed as images).
+- Seif's Planets Queries II in `D:\CP\main.cpp`: precomputation fixed by Seif (`anc` built after reading `par`; tail loop starts at `sz(path) - 1`). Checked on a copy: 3000/3000 random graphs match brute force, ~180–250 ms at n = 2e5. The query loop isn't written yet.
+- Committed and pushed to `origin/main` on 2026-12-18.
+
+**Recommended next step:** Seif writes the Planets Queries II query loop (`dist` logic), then it gets stress-tested on a copy. Then the functional-graph ladder (saved in memory).
+
+### Earlier (2026-12-18, 11th) — committed + pushed as `cc2f5b8`
 
 - **`CP-Reference.pdf` rebuilt: 71 pages** (was 69), TOC = 70 entries, all 54 templates.
   - New pages: **Functional Graph** (p. 31–32), the **subset-XOR** line in Contest Notes › Bits (p. 2), and the fixed **Mo with Rollback** header (p. 49–50).
@@ -10,8 +20,6 @@
 - `functional-graph.cpp`: shortened 2 trailing comments that wrapped in print. Stress test re-run on the repo file: still passes.
 - README: new line under NOTES.md saying how to rebuild the PDF.
 - Committed and pushed to `origin/main` on 2026-12-18.
-
-**Recommended next step:** Seif finishes CSES Planets Queries II in `D:\CP\main.cpp` (entry fix + the else branch), then it gets stress-tested on a copy. After that: k-th-in-range in the PST, then `Range Queries/persistent-seg-tree.cpp`.
 
 ### Earlier (2026-12-16, 10th) — committed + pushed as `db3bdda`
 

@@ -7,7 +7,7 @@
  * WHAT EACH ARRAY MEANS (0-indexed):
  *   len[u]   = # distinct nodes visited from u (u included). On a cycle = cycle length.
  *   entry[u] = first cycle node reached from u (itself if u is on a cycle).
- *   depth(u) = steps from u to entry[u] = len[u] - len[entry[u]]   (0 on a cycle).
+ *   depth[u] = steps from u to entry[u] (0 on a cycle). Also = len[u] - len[entry[u]].
  *   cyc[u]   = cycle id, ONLY for cycle nodes (-1 on tails)  -> use cyc[entry[u]].
  *   pos[u]   = index on its cycle in arrow order, ONLY cycle nodes -> use pos[entry[u]].
  *   cn[c]    = nodes of cycle c in arrow order (cn[c][pos[x]] == x).
@@ -20,7 +20,7 @@
  *   Walk from s pushing nodes on `path` until hitting a visited node u.
  *   vis[u] == 1 -> u is on THIS path -> path[u..end] is a NEW cycle: fill len/entry/pos/cyc.
  *   vis[u] == 2 -> u was finished by an older walk -> no new cycle, whole path is tail.
- *   Fill the tail BACKWARDS (len = len[par]+1, entry = entry[par]) — par[x] is later in path.
+ *   Fill the tail BACKWARDS (len/depth = par's + 1, entry = entry[par]) — par[x] is later in path.
  *   Every node enters a path once -> O(n). Lifting table O(n log n).
  *
  * QUERIES:
@@ -43,12 +43,13 @@
  * Stress-tested vs brute force: len, entry, depth, L, kth (k up to 1e18), dist, key.
  */
 int n, LOG;
-vector<int> par, len, entry, pos, cyc;
+vector<int> par, len, entry, depth, pos, cyc;
 vector<vector<int>> anc, cn;
 
 void build() {
     vector<int> vis(n);
-    len.assign(n, 0), entry.assign(n, 0), pos.assign(n, -1), cyc.assign(n, -1), cn.clear();
+    len.assign(n, 0), entry.assign(n, 0), depth.assign(n, 0);
+    pos.assign(n, -1), cyc.assign(n, -1), cn.clear();
 
     for (int s = 0; s < n; s++) if (!vis[s]) {
         vector<int> path;
@@ -65,7 +66,10 @@ void build() {
             }
             i = st;
         }
-        while (i--) { int x = path[i]; len[x] = len[par[x]] + 1, entry[x] = entry[par[x]]; }   // tail
+        while (i--) {                                        // tail, backwards
+            int x = path[i];
+            len[x] = len[par[x]] + 1, entry[x] = entry[par[x]], depth[x] = depth[par[x]] + 1;
+        }
         for (int x : path) vis[x] = 2;
     }
 
@@ -74,11 +78,9 @@ void build() {
     for (int k = 1; k < LOG; k++) for (int v = 0; v < n; v++) anc[k][v] = anc[k-1][anc[k-1][v]];
 }
 
-int depth(int u) { return len[u] - len[entry[u]]; }
-
 // node after k steps from u (k up to 1e18)
 int kth(int u, ll k) {
-    int e = entry[u], L = len[e], d = len[u] - L;
+    int e = entry[u], L = len[e], d = depth[u];
     if (k >= d) return cn[cyc[e]][(pos[e] + (k - d)) % L];   // already on the cycle
     for (int i = 0; i < LOG; i++) if (k >> i & 1) u = anc[i][u];
     return u;
@@ -88,9 +90,9 @@ int kth(int u, ll k) {
 int dist(int u, int v) {
     int e = entry[u], L = len[e];
     if (len[u] >= len[v] && kth(u, len[u] - len[v]) == v) return len[u] - len[v];     // v ahead of u
-    if (entry[v] == v && cyc[v] == cyc[e]) return depth(u) + (pos[v] - pos[e] + L) % L;  // v on u's cycle
+    if (entry[v] == v && cyc[v] == cyc[e]) return depth[u] + (pos[v] - pos[e] + L) % L;  // v on u's cycle
     return -1;
 }
 
 // u, v moving together end on the SAME node forever <=> same cyc[entry] AND same key
-int key(int u) { int e = entry[u], L = len[e]; return ((pos[e] - depth(u)) % L + L) % L; }
+int key(int u) { int e = entry[u], L = len[e]; return ((pos[e] - depth[u]) % L + L) % L; }
